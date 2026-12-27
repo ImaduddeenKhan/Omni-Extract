@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use OmniExtract in research or software projects, please cite it using this metadata."
+title: "OmniExtract"
+abstract: "An open-source, modular, free-API-first Python data extractor for websites, OpenStreetMap places, local documents, developer APIs, research databases, and public job boards."
+type: software
+version: "0.2.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/ImaduddeenKhan/Omni-Extract"
+keywords:
+  - data-extraction
+  - web-scraper
+  - openstreetmap
+  - openalex
+  - arxiv
+  - streamlit
+  - open-source
+authors:
+  - name: "OmniExtract Contributors"

@@ -1,0 +1,15 @@
+services:
+  omniextract:
+    build:
+      context: .
+      args:
+        EXTRAS: "docs"
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./output:/app/output
+      - ./cache:/app/.omniextract_cache
+    restart: unless-stopped

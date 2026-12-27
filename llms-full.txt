@@ -1,0 +1,161 @@
+# OmniExtract — Full Reference for LLMs & AI Agents
+
+OmniExtract is a modular, MIT-licensed, free-API-first Python data extractor.
+13 of 14 built-in extractor plugins run with ZERO API keys.
+
+## Installation (for Agents Setting Up Locally)
+
+Core + document extraction (fastest, no browser download):
+```bash
+pip install -e ".[docs]"
+```
+
+Optional extras:
+- `pip install -e ".[browser]"` — Crawl4AI + Playwright (then run `playwright install chromium`)
+- `pip install -e ".[ai]"` — LiteLLM + tiktoken (BYO API key or local Ollama)
+- `pip install -e ".[ocr]"` — Pillow + pytesseract (requires Tesseract binary)
+- `pip install -e ".[all]"` — all extras
+- `pip install -e ".[dev]"` — pytest, pytest-asyncio, ruff
+
+Docker one-command launch:
+```bash
+docker compose up --build
+```
+Dashboard URL: `http://localhost:8501`
+
+## Verification Commands
+```bash
+omniextract list
+omniextract doctor
+ruff check core extractors app.py cli.py mcp_server.py tests
+pytest -v
+# Fallback without pytest:
+python -m unittest discover -s tests -v
+```
+
+## MCP Server (Zero Extra Dependencies)
+Run OmniExtract as a native stdio MCP server exposing `list_extractors` + `extract_<plugin_id>` for all 14 plugins:
+```json
+{
+  "mcpServers": {
+    "omniextract": {
+      "command": "omniextract",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+## Export Formats (flag `-f` / `--formats`)
+- `master_excel` — Styled multi-tab `Master_Extraction_Database.xlsx`
+- `individual_excels` — One `.xlsx` per dataset
+- `csv` — UTF-8-SIG `.csv` per dataset
+- `json` — Formatted `extracted_data.json`
+- `jsonl` — Flat `extracted_data.jsonl` tagged with `_dataset`
+- `sqlite` — Standalone `extracted_data.db` (one table per dataset)
+- `markdown` — Readable `knowledge_base.md`
+
+Outputs are written to timestamped subfolders under `output/` unless `--flat` is passed.
+
+## Complete Plugin Catalog (14 Built-in Plugins)
+
+### 1. Web & Content
+- `web_zero_key` (Free, no key)
+  - Params: `url` (required), `max_pages` (int, default 1), `use_cache` (bool, default true)
+  - Datasets: `metadata`, `json_ld`, `tables`, `contacts`, `links`, `page_index`
+- `web_feeds` (Free, no key)
+  - Params: `url` (required RSS/Atom/Sitemap XML URL), `limit` (int, default 200)
+  - Datasets: `sitemap_urls`, `child_sitemaps`, or `feed_items`
+- `web_ai` (Requires LLM API key OR free local `ollama/llama3.2`)
+  - Params: `url` (required), `user_prompt`, `max_pages` (int, default 1), `batch_mode` (bool, default true), `use_cache` (bool, default true), `selected_features` (comma-separated: `providers,faqs,categories,pricing,contacts,reviews,custom,page_index`)
+
+### 2. Maps & Local Places
+- `maps_places` (Free with `openstreetmap`, no key; optional BYOK `geoapify` / `google_places`)
+  - Params: `location` (required, e.g. `"Austin, TX"`), `category` (restaurant, cafe, hospital, clinic, pharmacy, dentist, hotel, school, university, gym, bank, supermarket, fuel, parking, coworking, bakery), `custom_osm_tag` (optional `key=value`), `provider` (`openstreetmap`|`geoapify`|`google_places`), `limit` (int, default 50)
+  - Datasets: `places`
+
+### 3. Documents & OCR
+- `documents` (100% local & free)
+  - Params: `file_path` (required: `.pdf`, `.docx`, `.csv`, `.tsv`, `.xlsx`, `.xls`, `.json`, `.jsonl`, `.txt`, `.md`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.tiff`, `.bmp`)
+  - Datasets vary by type (`pdf_pages`, `paragraphs`, `tables`, `rows`, `records`, `content`, `image_metadata`, `ocr_text`)
+
+### 4. Apps & Developer
+- `github_api` (Free without key; optional `GITHUB_TOKEN` raises rate limit)
+  - Params: `mode` (`search_repos`|`inspect_repo`), `query` (search string or `owner/repo`), `limit` (int, default 25)
+  - Datasets: `repositories` OR `repository`, `open_issues`, `releases`
+- `itunes_apps` (Free, no key — Apple iTunes Search API)
+  - Params: `term` (required), `country` (default `"us"`), `limit` (int, default 25)
+  - Datasets: `apps`
+- `package_registry` (Free, no key — PyPI / npm)
+  - Params: `registry` (`pypi`|`npm`), `packages` (comma-separated)
+  - Datasets: `packages`
+- `site_tech_inspector` (Free, no key)
+  - Params: `url` (required)
+  - Datasets: `overview`, `detected_tech`, `security_headers`, `response_headers`
+
+### 5. Research & Public Data
+- `arxiv_papers` (Free, no key)
+  - Params: `query` (required), `limit` (int, default 25) -> Dataset: `papers`
+- `openalex_works` (Free, no key; optional `CONTACT_EMAIL`)
+  - Params: `query` (required), `limit` (int, default 25) -> Dataset: `works`
+- `hacker_news` (Free, no key — Algolia API)
+  - Params: `query` (required), `limit` (int, default 30) -> Dataset: `stories`
+- `wikidata` (Free, no key)
+  - Params: `query` (required), `language` (default `"en"`), `limit` (int, default 20) -> Dataset: `entities`
+
+### 6. Jobs & Careers
+- `job_boards` (Free, no key — public Greenhouse/Lever/Ashby JSON feeds)
+  - Params: `provider` (`greenhouse`|`lever`|`ashby`), `company_slug` (required), `keyword_filter` (optional)
+  - Datasets: `jobs`
+
+## Python SDK Template
+```python
+import extractors  # registers all built-in plugins
+from core import Config, MultiFormatExporter, registry
+
+cfg = Config.load()
+plugin = registry.get("web_zero_key")
+bundle = plugin.run({"url": "https://example.com", "max_pages": 1}, cfg)
+
+if not bundle.ok:
+    raise RuntimeError("; ".join(bundle.errors))
+
+exporter = MultiFormatExporter(cfg.output_dir)
+run_dir, files = exporter.export_all_requested(
+    bundle.datasets,
+    export_formats=["master_excel", "csv", "json", "sqlite"],
+    source=bundle.source,
+    run_prefix="demo",
+)
+```
+
+## Minimal New Plugin Template
+```python
+from core.base import BaseExtractor, ProgressCallback
+from core.config import Config
+from core.models import ExtractionBundle, ExtractorCategory, ExtractorMeta, FieldSpec
+
+class MyExtractor(BaseExtractor):
+    meta = ExtractorMeta(
+        id="my_extractor",
+        name="My Extractor",
+        category=ExtractorCategory.RESEARCH,
+        description="Short description.",
+        icon="✨",
+        requires_api_key=False,
+        fields=[FieldSpec(name="query", label="Query", required=True)],
+    )
+
+    def run(self, params, config: Config, progress_callback: ProgressCallback = None) -> ExtractionBundle:
+        return ExtractionBundle(
+            extractor_id=self.meta.id,
+            source=str(params.get("query", "")),
+            datasets={"items": [{"name": "example"}]},
+        )
+```
+Register it inside `extractors/__init__.py` and add an offline `unittest.TestCase` test in `tests/`.
+
+## Responsible Use
+- Prefer official public APIs and feeds over scraping.
+- No CAPTCHA-solving or anti-bot bypass code is included or accepted.
+- Use `Headless = Off` in the Streamlit UI for manual browser sign-in or verification when needed.

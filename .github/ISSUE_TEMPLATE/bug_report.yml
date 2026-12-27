@@ -1,0 +1,64 @@
+name: "🐛 Bug Report"
+description: Report a reproducible bug or broken extractor
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **OmniExtract**! Please include exact steps so contributors (and AI coding agents) can reproduce the issue quickly.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Extractor
+      options:
+        - web_zero_key
+        - web_feeds
+        - web_ai
+        - maps_places
+        - documents
+        - github_api
+        - itunes_apps
+        - package_registry
+        - site_tech_inspector
+        - arxiv_papers
+        - openalex_works
+        - hacker_news
+        - wikidata
+        - job_boards
+        - app.py (Streamlit UI)
+        - cli.py (CLI)
+        - core/ (Crawler / LLM / Exporter / Cache)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run: `omniextract run ...`
+        2. Input params: ...
+        3. Observed error: ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: Windows / macOS / Linux
+        - Python: 3.12
+        - Extras installed: docs / browser / ai / ocr
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Traceback (redact any API keys!)
+      render: text

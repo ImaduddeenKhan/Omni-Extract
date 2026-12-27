@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="OmniExtract Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="20" fill="url(#grid)"/>
+
+  <!-- Subtle glowing orbs -->
+  <circle cx="1060" cy="60" r="140" fill="#38BDF8" opacity="0.14"/>
+  <circle cx="140" cy="260" r="120" fill="#34D399" opacity="0.10"/>
+
+  <!-- Icon mark -->
+  <g transform="translate(88, 92)">
+    <rect width="112" height="112" rx="24" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+    <path d="M62 20 L30 62 H54 L46 92 L82 50 H58 Z" fill="url(#accent)"/>
+  </g>
+
+  <!-- Title & tagline -->
+  <text x="232" y="138" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">OmniExtract</text>
+  <text x="234" y="180" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#E2E8F0">Open-source, modular, free-API-first data extractor for</text>
+  <text x="234" y="210" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#7DD3FC">Web · Maps · Documents · Apps · Research · Jobs</text>
+
+  <!-- Feature pills -->
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="88" y="242" width="168" height="32" rx="16" fill="rgba(52,211,153,0.18)" stroke="rgba(52,211,153,0.55)"/>
+    <text x="172" y="263" text-anchor="middle" fill="#A7F3D0">13/14 Free · Zero Key</text>
+
+    <rect x="272" y="242" width="166" height="32" rx="16" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.55)"/>
+    <text x="355" y="263" text-anchor="middle" fill="#BAE6FD">AI-Agent Ready</text>
+
+    <rect x="454" y="242" width="218" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)"/>
+    <text x="563" y="263" text-anchor="middle" fill="#F1F5F9">XLSX · CSV · JSONL · SQLite</text>
+
+    <rect x="688" y="242" width="120" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)"/>
+    <text x="748" y="263" text-anchor="middle" fill="#F1F5F9">MIT License</text>
+  </g>
+</svg>

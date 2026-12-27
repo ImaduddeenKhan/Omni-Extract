@@ -1,0 +1,15 @@
+---
+description: OmniExtract repository conventions, plugin contract, testing, and safety rules
+globs:
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root as the single source of truth.
+
+Key reminders:
+- Add new extractors by subclassing `core.base.BaseExtractor`, defining `ExtractorMeta` + `FieldSpec`, registering in `extractors/__init__.py`, and adding offline mocked unit tests in `tests/`.
+- Wrap `sqlite3.connect(...)` in `contextlib.closing(...)` and commit explicitly (Windows file-lock safety).
+- Never mutate `os.environ` for manual API keys; use `config.set_api_key_for_model(...)`.
+- Never swallow errors as silent empty successes; populate `ExtractionBundle.errors`.
+- Do not add CAPTCHA-breaking or anti-bot bypass code. Prefer free official APIs.
+- Run `python -m unittest discover -s tests -v` (or `pytest -v`) and `ruff check` before finishing.

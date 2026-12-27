@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniextract"
+version = "0.2.0"
+description = "Open-source, modular, free-API-first data extractor for Web, Maps, Documents, Apps, Research, and Jobs with a unified local UI and multi-format exporter."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = [
+    "web-scraper",
+    "data-extraction",
+    "openalex",
+    "openstreetmap",
+    "arxiv",
+    "streamlit",
+    "llm",
+    "excel",
+    "etl",
+    "open-source",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# Core dependencies: zero API keys required for deterministic extractors & free APIs
+dependencies = [
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "pydantic>=2.7.0",
+    "openpyxl>=3.1.2",
+    "pandas>=2.2.0",
+    "rich>=13.7.0",
+    "typer>=0.12.0",
+    "streamlit>=1.35.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+browser = [
+    "crawl4ai>=0.4.0",
+    "playwright>=1.40.0",
+    "nest-asyncio>=1.6.0",
+]
+ai = [
+    "litellm>=1.40.0",
+    "tiktoken>=0.7.0",
+    "nest-asyncio>=1.6.0",
+]
+docs = [
+    "pypdf>=4.2.0",
+    "python-docx>=1.1.0",
+]
+ocr = [
+    "pytesseract>=0.3.10",
+    "Pillow>=10.3.0",
+]
+all = [
+    "omniextract[browser,ai,docs,ocr]",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+omniextract = "cli:app"
+omniextract-mcp = "mcp_server:serve_stdio"
+
+[tool.setuptools.packages.find]
+include = ["core*", "extractors*"]
+
+[tool.setuptools]
+py-modules = ["app", "cli", "mcp_server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

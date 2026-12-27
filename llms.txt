@@ -1,0 +1,21 @@
+# OmniExtract
+
+> Open-source, modular, free-API-first Python data extractor for Websites, Maps & Local Places, Documents & OCR, Apps & Developer APIs, Research Papers, and Public Job Boards — with one unified Streamlit UI, Typer CLI, and multi-format exporter (Excel, CSV, JSON, JSONL, SQLite, Markdown). 13 of 14 built-in plugins work with zero API keys.
+
+## Quick Setup & Agent Instructions
+- [AGENTS.md](AGENTS.md): Single source of truth for coding agents (setup, architecture, plugin contract, gotchas, lint/test commands).
+- [llms-full.txt](llms-full.txt): Single-file complete reference listing every plugin ID, parameter, CLI example, Python SDK usage, and export format.
+- [skills/omniextract/SKILL.md](skills/omniextract/SKILL.md): Portable Agent Skill for running OmniExtract on behalf of a user.
+
+## Documentation
+- [README.md](README.md): Overview, quickstart, plugin catalog, Docker setup, CLI & SDK examples.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Local dev setup and step-by-step guide to writing a new extractor plugin.
+- [SECURITY.md](SECURITY.md): Security defaults, safe XML parsing, and responsible extraction policy.
+- [CHANGELOG.md](CHANGELOG.md): Release history.
+
+## Core Source Code
+- [core/base.py](core/base.py): `BaseExtractor` ABC and `ExtractorRegistry`.
+- [core/models.py](core/models.py): `ExtractorCategory`, `FieldSpec`, `ExtractorMeta`, `ExtractionBundle`.
+- [core/config.py](core/config.py): `Config` and multi-provider API key routing.
+- [core/exporter.py](core/exporter.py): Multi-format export engine (XLSX, CSV, JSON, JSONL, SQLite, Markdown).
+- [extractors/__init__.py](extractors/__init__.py): Auto-registration of all 14 built-in plugins.

@@ -1,0 +1,54 @@
+name: "🧩 New Extractor Proposal"
+description: Propose a free-API-first extractor plugin for OmniExtract
+title: "[Extractor]: "
+labels: ["enhancement", "plugin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OmniExtract prioritizes **official public APIs, feeds, and open datasets**. Please avoid proposals requiring CAPTCHA breaking or anti-bot bypass.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Niche / Category
+      options:
+        - Web & Content
+        - Maps & Local Places
+        - Documents & OCR
+        - Apps & Developer
+        - Research & Public Data
+        - Jobs & Careers
+        - New Category
+    validations:
+      required: true
+  - type: input
+    id: api_source
+    attributes:
+      label: Official API / Data Source URL
+      placeholder: https://api.example.com/v1/...
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: API Key Requirement
+      options:
+        - 100% Free — no API key needed
+        - Free without key (optional token for higher rate limits)
+        - Free tier API key required (BYOK)
+        - Local / offline library
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Suggested Output Columns / Datasets
+      placeholder: "e.g., title, author, date, url, category..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to submit a PR for this plugin (using `AGENTS.md` / `CONTRIBUTING.md`).

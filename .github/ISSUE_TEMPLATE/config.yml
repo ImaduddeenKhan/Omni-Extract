@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 Questions & Ideas (Discussions)"
+    url: "https://github.com/ImaduddeenKhan/Omni-Extract/discussions"
+    about: "Ask setup questions, share extraction recipes, or brainstorm new plugins."
+  - name: "🔒 Security Vulnerability"
+    url: "https://github.com/ImaduddeenKhan/Omni-Extract/security/advisories/new"
+    about: "Report security issues privately instead of opening a public issue."
