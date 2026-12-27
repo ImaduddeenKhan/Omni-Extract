@@ -16,17 +16,100 @@
 [![GitHub Issues](https://img.shields.io/github/issues/ImaduddeenKhan/Omni-Extract)](https://github.com/ImaduddeenKhan/Omni-Extract/issues)
 
 <p>
+  <strong><a href="#-how-it-works-visual-workflow">Workflow</a></strong> ·
+  <strong><a href="#-annotated-screenshots">Screenshots</a></strong> ·
   <strong><a href="#-quickstart-zero-api-keys">Quickstart</a></strong> ·
   <strong><a href="#-built-in-extractor-plugins">Plugins</a></strong> ·
   <strong><a href="#-use-with-your-ai-agent">AI Agents</a></strong> ·
   <strong><a href="#-interactive-examples">Examples</a></strong> ·
-  <strong><a href="#-roadmap">Roadmap</a></strong> ·
   <strong><a href="CONTRIBUTING.md">Contributing</a></strong>
 </p>
 
 <sub><em>Formerly named <strong>Best Website Extractor Ever</strong>.</em></sub>
 
 </div>
+
+---
+
+## 🧭 How It Works (Visual Workflow)
+
+<p align="center">
+  <img src="assets/workflow.png" alt="OmniExtract 4-Step User Workflow" width="100%" />
+</p>
+
+1. **Pick a Niche & Source** — Choose any of the **14 plugins across 6 niches** (13 require zero API keys) and paste a URL, city, document, or query.
+2. **Run & Preview Live** — Execute locally with polite rate limits and SQLite caching; inspect structured rows right inside your browser.
+3. **Extract Free APIs & Maps** — Query OpenStreetMap places, GitHub repos, arXiv papers, OpenAlex works, Hacker News, Wikidata, and public job boards.
+4. **Track, Export & Automate** — Audit every job in local SQLite **History**, download styled Excel/CSV/JSONL/SQLite/MD, or invoke all 14 tools via CLI or MCP.
+
+---
+
+## 📸 Annotated Screenshots
+
+Every screenshot below was captured **live from `http://localhost:8501`** (plus real CLI & Excel output) and annotated with numbered callouts and definitions:
+
+<details open>
+<summary><strong>Step 1 — Zero-Key Web Dashboard (Localhost Setup)</strong></summary>
+
+*Launch with `omniextract ui`. Forms auto-render for every plugin across 6 niches — paste a URL, keep local SQLite caching enabled, and run in 1 click.*
+
+![Step 1 — Zero-Key Web Dashboard](assets/screenshots/01-dashboard-annotated.png)
+
+</details>
+
+<details open>
+<summary><strong>Step 2 — Live Extraction Results, Metrics & Downloads</strong></summary>
+
+*Real extraction on `books.toscrape.com` completing in `0.14s` with 79 structured records across 3 preview tabs and 1-click file downloads.*
+
+![Step 2 — Extraction Results & Downloads](assets/screenshots/02-results-annotated.png)
+
+</details>
+
+<details>
+<summary><strong>Maps Mode — Free OpenStreetMap Local Places Finder (No API Key)</strong></summary>
+
+*Wide dashboard layout showing the niche sidebar, export format checkboxes, built-in place categories, custom OSM tag override, and `openstreetmap` default provider.*
+
+![Maps & Local Places Form](assets/screenshots/03-maps-places-form.png)
+
+</details>
+
+<details>
+<summary><strong>Live Maps Output — Austin, TX Cafes Extracted in 2.08s</strong></summary>
+
+*10 real cafes pulled via Nominatim + Overpass API with address, phone, website, opening hours, and coordinates — saved in a timestamped folder.*
+
+![Maps & Local Places Live Output](assets/screenshots/04-maps-results-annotated.png)
+
+</details>
+
+<details>
+<summary><strong>Audit & History — Local SQLite Run Tracker</strong></summary>
+
+*Private local history table logging timestamp, plugin, source, record count, and status across every UI and CLI extraction.*
+
+![SQLite Extraction History Tab](assets/screenshots/05-history-annotated.png)
+
+</details>
+
+<details>
+<summary><strong>Plugin Catalog — 14 Auto-Registered Extractors (13 Zero-Key)</strong></summary>
+
+*Dynamically populated from `core/base.py`'s registry — drop in a new `BaseExtractor` class and it automatically appears in the UI, CLI, and MCP server.*
+
+![All 14 Built-in Plugins Catalog](assets/screenshots/06-plugin-catalog-annotated.png)
+
+</details>
+
+<details>
+<summary><strong>CLI Automation + Styled Multi-Tab Excel Export</strong></summary>
+
+*Real `omniextract list` output alongside a preview rendered directly from the generated `Master_Extraction_Database.xlsx` workbook (navy `#1E3A8A` headers, zebra stripes, auto-filters, and separate tabs).*
+
+![CLI and Real Excel Output Demo](assets/screenshots/07-cli-excel-demo.png)
+
+</details>
 
 ---
 
@@ -284,7 +367,8 @@ Register it in `extractors/__init__.py` and it automatically appears in both the
 - [x] Zero-dependency **MCP server** wrapping `registry` (`mcp_server.py`, `omniextract mcp`) so Claude/Cursor/Antigravity can call all 14 tools directly
 - [ ] Scheduled/recurring extractions with diff alerts (new jobs, changed prices, new releases)
 - [ ] More free public connectors (PubMed, CrossRef, openFDA, SEC EDGAR, World Bank, Reddit/YouTube official APIs)
-- [ ] Recorded demo GIF (record your local UI/CLI run with [VHS](https://github.com/charmbracelet/vhs) or a screen recorder)
+- [x] High-resolution annotated screenshots & 4-step visual workflow (`assets/workflow.png`, `assets/screenshots/`)
+- [ ] Optional narrated demo video / looping GIF (see [`assets/RECORDING_GUIDE.md`](assets/RECORDING_GUIDE.md))
 
 ---
 

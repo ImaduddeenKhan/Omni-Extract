@@ -44,19 +44,22 @@ A living checklist tracking everything completed and the final steps before publ
   - [x] `streamlit run app.py` verified live at `http://localhost:8501` (`Extract`, `History`, `All Plugins`, Maps switch, real `books.toscrape.com` run with metrics, previews, downloads)
   - [x] `web_zero_key`, `web_feeds`, `documents`, `github_api` (fixed 301 redirect handling), `itunes_apps`, `package_registry`, `site_tech_inspector`, `arxiv_papers`, `openalex_works`, `hacker_news`, `wikidata`, `job_boards`, and `maps_places` (OpenStreetMap) all verified live with real data and exports
 - [x] **Publish Prep:** Replaced `<OWNER>/<REPO>` with `ImaduddeenKhan/Omni-Extract` in `README.md`, `CITATION.cff`, `SUPPORT.md`, `.github/ISSUE_TEMPLATE/config.yml`, and `core/config.py`
+  - [x] Initial release pushed to `https://github.com/ImaduddeenKhan/Omni-Extract` (`main`)
   - [ ] Post-push on GitHub: enable **GitHub Discussions** and add repo topics (`web-scraper`, `data-extraction`, `openstreetmap`, `openalex`, `arxiv`, `streamlit`, `ai-agents`, `mcp`, `open-source`)
 
 ---
 
 ## Final Step (After Everything Above Is Complete)
-- [ ] **Full Screen-Recording Walkthrough Video + High-Res Screenshots**
-  - [ ] Capture screenshots & demo video following [`assets/RECORDING_GUIDE.md`](assets/RECORDING_GUIDE.md)
-  - [ ] Save outputs into `assets/`:
-    - [ ] `assets/demo.mp4` (full walkthrough explaining UI, CLI, plugins, and exports)
-    - [ ] `assets/demo.gif` (short 15–20s looping preview for the README)
-    - [ ] `assets/screenshots/01-dashboard.png`
-    - [ ] `assets/screenshots/02-maps-places.png`
-    - [ ] `assets/screenshots/03-excel-export.png`
-    - [ ] `assets/screenshots/04-cli-list.png`
-    - [ ] `assets/screenshots/05-plugin-catalog.png`
-  - [ ] Embed `demo.gif`, video link, and screenshots inside `README.md`
+- [x] **High-Resolution Annotated Screenshots & Visual Workflow:**
+  - [x] Captured live from `http://localhost:8501` + real CLI & Excel outputs
+  - [x] `assets/workflow.png` (4-step end-to-end visual user workflow)
+  - [x] `assets/screenshots/01-dashboard-annotated.png`
+  - [x] `assets/screenshots/02-results-annotated.png`
+  - [x] `assets/screenshots/03-maps-places-form.png`
+  - [x] `assets/screenshots/04-maps-results-annotated.png`
+  - [x] `assets/screenshots/05-history-annotated.png`
+  - [x] `assets/screenshots/06-plugin-catalog-annotated.png`
+  - [x] `assets/screenshots/07-cli-excel-demo.png`
+  - [x] Embedded workflow & annotated screenshots directly into `README.md`
+- [ ] **Optional Narrated Walkthrough Video / GIF:**
+  - [ ] Record `assets/demo.mp4` and convert to `assets/demo.gif` following [`assets/RECORDING_GUIDE.md`](assets/RECORDING_GUIDE.md)
